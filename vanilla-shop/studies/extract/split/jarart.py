@@ -5,12 +5,11 @@
 import sys
 import comp as C
 from comp import Canvas, leaves, pods, flower, stem, bud, mix
-C.PAL['04'] = dict(ground='#5E3A2A', tep_core='#FFF3E6', tep_edge='#D8A27E', lip_core='#FFF9F0', lip_edge='#EEC9A6',
-                   throat_core='#F2C460', throat_edge='#D69A42', leaf_core='#A27258', leaf_edge='#3E2418',
-                   pod_core='#241309', pod_edge='#130A05', bud_core='#F5DECA', bud_edge='#C9946E', stem='#9E7058')
-C.PAL['05'] = dict(ground='#6A2C4A', tep_core='#FFF1F4', tep_edge='#DB9DB6', lip_core='#FFF8F8', lip_edge='#F0C8D4',
-                   throat_core='#F2C46A', throat_edge='#D9963E', leaf_core='#A66C88', leaf_edge='#45182D',
-                   pod_core='#2C1220', pod_edge='#170910', bud_core='#F7DDE7', bud_edge='#CB8CA6', stem='#AA7290')
+# Chosen from what each jar holds (jarcolours2.py): No. 04 burnt caramel, the light caught in the dark, glossy paste;
+# No. 05 ash, the powder's own brown lightened, matte.
+import jarcolours2 as JC2
+C.PAL['04'] = JC2.pal('#9A5126', False)
+C.PAL['05'] = JC2.pal('#BDAE9E', True)
 def comp04(W=172, H=70, ox=112):
     """No. 04, paste: a bundle of cured pods, the seeds' source, fanned behind a flower turned to the card"""
     p = C.PAL['04']; cv = Canvas(W, H, ox)

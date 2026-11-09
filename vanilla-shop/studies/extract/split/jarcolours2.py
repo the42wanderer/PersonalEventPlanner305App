@@ -3,7 +3,7 @@
 # and matte with a fine dusting, inked in the powder's own brown.  python3 jarcolours2.py OUTDIR
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import comp as C, jarart as JA, jarwrap as JW
+import comp as C
 from comp import mix
 POD_INK, POD_SOFT = '#3F2A1E', '#7A5C46'          # the ground pod's brown, for the powder's type
 def pal(g, light):
@@ -21,6 +21,7 @@ def look(g, light):
 OPTS = {'04': [('Molasses amber', '#7A3F1D', False), ('Burnt caramel', '#9A5126', False)],
         '05': [('Parchment', '#E3D2B3', True), ('Ash', '#BDAE9E', True)]}
 if __name__ == '__main__':
+    import jarart as JA, jarwrap as JW
     out = sys.argv[1]; JW.JAR['04']['texture'] = 'seeds'; JW.JAR['05']['texture'] = 'dust'
     for k, opts in OPTS.items():
         for i, (name, g, light) in enumerate(opts):

@@ -47,20 +47,22 @@ products = [(n, its, LABELS, {}) for n, its in items_all]
 colours = []
 for k, n in NAMES.items():
     L = JW.JAR[k]['look']
-    colours += [[n, 'Colour half (painted ground)', {'04': '#5E3A2A', '05': '#6A2C4A'}[k], 'Cocoa for the paste, plum for the powder; the painting is an embedded image'],
+    colours += [[n, 'Colour half (painted ground)', {'04': '#9A5126', '05': '#BDAE9E'}[k],
+                 {'04': 'Burnt caramel: the light caught in the dark, glossy paste. A scatter of vanilla seeds over the painting.',
+                  '05': 'Ash: the powder\'s own brown, lightened and matte. A fine dusting over the painting.'}[k]],
                 [n, 'Main ink (cream half)', L['dark'], ''], [n, 'Second ink (small capitals, Tamil name)', L['deep'], ''],
                 [n, 'Text on the colour half', L['on'], 'Captions in ' + L['on2']]]
 colours.append(['Both', 'Cream half', JW.PAPER, 'Could be left as paper on a cream stock'])
-todo = [['Both', 'Ingredients', 'Right of the front card', 'Production to supply'],
+todo = [['Both', 'Ingredients', 'Colour half, under the species and origin', 'Production to supply. Keep it at the legal size (2.85 mm type, 1.5 mm letters).'],
         ['Both', 'Barcode (EAN-13)', 'Right of the front card', 'Placeholder 2000000000008'],
         ['Both', 'MRP', 'Right of the front card', 'Website: paste Rs 3,700 (100 ml), powder Rs 4,100 (listed as 50 g); confirm for 100 g'],
         ['Both', 'MFD / EXP', 'Right of the front card', 'Blank: stamp per batch or supply'],
-        ['Both', 'Closing line of the story', 'Colour half', 'Ours: confirm it describes how each is made'],
-        ['Both', 'Best for, 100% natural', 'Colour half', 'Confirm'],
+        ['Both', 'Closing line of the story', 'Colour half', 'Ours: confirm it describes how each is made and what it is for'],
+        ['Both', 'Maker\'s name and address', 'Right of the front card', 'As on the extract bottles (Agroventuresexports, Level 26 WTC). The tea and soap packs say "Agro Ventures Exports (Pvt) Ltd, No. 48, Sir Marcus Fernando Mawatha, Colombo 07": confirm the registered name and current address, and use one everywhere'],
         ['Both', 'Nutrition panel', 'Not on the label', 'Add if production supplies figures (the extracts carry one)'],
         ['Both', 'Certification marks (USDA, SGS, EU organic)', 'Not on the label', 'Add only if these products are certified'],
-        ['Both', 'Sinhala and Tamil names', 'Front card, right block', 'Native speaker to check'],
-        ['Both', 'Net weight', 'Front card', '100 g on the printer template; the website lists the powder as 50 g']]
+        ['Both', 'Sinhala and Tamil names', 'Front card, right block', 'Native speaker to check. Powder is පිටි (as in කිරි පිටි), not කුඩු'],
+        ['Both', 'Net weight', 'Front card', '100 g on the printer template; the website lists the powder as 50 g. The regulations ask for it in bold']]
 readme = ['The Vanilla Shop: jar labels No. 04 Vanilla Paste and No. 05 Vanilla Powder, copy sheet',
           'Every piece of text on both labels. Copy from column D instead of retyping, Sinhala and Tamil included.',
           'Pink rows are placeholders; the "To fill" tab lists what is outstanding.']
