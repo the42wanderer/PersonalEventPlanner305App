@@ -92,6 +92,12 @@ def convert(svg, fonts, gold=None, title=''):
             walk(ch, ctm, inh)
     def fix_text(parent, el, ctm, inh):
         ctm2 = mul(ctm, parse_transform(el.get('transform')))
+        tp = [c for c in el if c.tag.split('}')[1] == 'textPath']
+        if tp:                                   # text on a path stays as it is (Illustrator opens it as type on a path)
+            f0 = el.get('font-family', inh.get('font-family')); el.set('font-family', f"'{fonts.ps(f0)}'")
+            items.append(dict(text=''.join(c.text or '' for c in tp), font=f0, size=float(el.get('font-size', 0)),
+                              fill=el.get('fill', ''), x=0.0, y=0.0, ctm=ctm2, foil=False, panel=inh.get('_id', ''), ls=0.0))
+            return
         rs = runs(el, inh); f0 = rs[0][1]; sz0 = rs[0][2]
         w = sum(fonts.width(t, f, sz) + ls * len(t) + dx for t, f, sz, ls, dx in rs)
         anc = el.get('text-anchor', inh.get('text-anchor', 'start')); x = float(el.get('x', 0)); y = float(el.get('y', 0))
