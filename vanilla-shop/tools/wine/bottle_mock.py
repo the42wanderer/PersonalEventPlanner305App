@@ -14,7 +14,9 @@ def profile(y):
         return D / 2 + (NECK / 2 - D / 2) * s
     if y > H - 6: return NECK / 2 + 1.2                                      # the lip under the capsule
     return NECK / 2
-def bottle(label_png, lw, lh, bottom, glass=(32, 62, 30)):
+def bottle(label_png, lw, lh, bottom, glass=(32, 62, 30), face=None):
+    """face: the point along the label (mm) that faces the viewer; a wraparound continues past its ends with the gap"""
+    face = lw / 2 if face is None else face; circ = np.pi * D
     Wp, Hp = int((D + 40) * K), int((H + 30) * K); cx = Wp / 2; base = Hp - 15 * K
     img = np.zeros((Hp, Wp, 3), np.float32) + np.array([236, 230, 220], np.float32)
     lab = np.asarray(Image.open(label_png).convert('RGBA')).astype(np.float32); lk = lab.shape[1] / lw
@@ -34,7 +36,7 @@ def bottle(label_png, lw, lh, bottom, glass=(32, 62, 30)):
             col = np.array([28, 25, 23], np.float32)[None, :] * (0.55 + 0.45 * np.cos(th))[:, None] + hi[:, None] * 0.35
         # the label on the body
         if bottom <= y <= bottom + lh and y < BODY:
-            u = lw / 2 + th * r; ok = inside & (u >= 0) & (u <= lw)
+            u = (face + th * r) % circ; ok = inside & (u >= 0) & (u <= lw)
             v = (bottom + lh - y) * lk
             src = lab[int(np.clip(v, 0, lab.shape[0] - 1)), np.clip((u * lk).astype(int), 0, lab.shape[1] - 1)]
             lsh = (0.70 + 0.30 * np.cos(th)) [:, None]
