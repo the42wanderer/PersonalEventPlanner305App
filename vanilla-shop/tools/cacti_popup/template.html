@@ -1,0 +1,304 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CACTI × Vanilla Shop — find us</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black-latin-400-normal.woff2)}
+@font-face{font-family:'Space Mono';src:url(fonts/space-mono-latin-400-normal.woff2)}
+@font-face{font-family:'Space Mono';font-weight:700;src:url(fonts/space-mono-latin-700-normal.woff2)}
+:root{--ink:#151312;--paper:#E8E3D9;--cream:#F4EFE6;--red:#B3202E;--yel:#F2CB2E;--glass:#3E9C86;--vs:#143A1D;--esp:#261E1A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);font-family:'Archivo Black',sans-serif;color:var(--ink)}
+.abs{position:absolute}
+.mono{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.02em}
+.scene{position:absolute;inset:0;visibility:hidden}
+.box{border:5px solid var(--ink);box-shadow:14px 14px 0 var(--ink)}
+/* frame chrome */
+#chrome{position:absolute;inset:0;pointer-events:none;z-index:50}
+#topbar{left:0;right:0;top:0;height:92px;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:26px}
+#topbar b{color:var(--yel)}
+#rec{display:flex;gap:14px;align-items:center}
+#recdot{width:20px;height:20px;border-radius:50%;background:var(--red)}
+#ticker{left:0;right:0;bottom:0;height:96px;background:var(--red);border-top:5px solid var(--ink);overflow:hidden;white-space:nowrap}
+#tickin{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;font-size:40px;color:var(--cream);gap:0}
+#tickin{width:max-content}#tickin span,#tickin i{flex:none}#tickin span{padding:0 26px}
+#tickin i{font-style:normal;color:var(--yel)}
+.reg{width:46px;height:46px}
+#grain{position:absolute;inset:-512px;background:url(grain.png);mix-blend-mode:multiply;opacity:.16;z-index:60;pointer-events:none}
+/* scene 1 */
+#s1{background:var(--paper)}
+#s1 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(21,19,18,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(21,19,18,.09) 2px,transparent 2px);background-size:90px 90px;background-position:0 92px}
+#c-logo{left:90px;top:250px;width:900px}
+#x1{left:0;width:1080px;top:600px;text-align:center;font-family:'Space Mono';font-weight:400;font-size:120px;line-height:1}
+#vs-logo{left:390px;top:735px;width:300px}
+#popup{left:34px;top:1080px;font-size:258px;line-height:.82;letter-spacing:-.04em;white-space:nowrap}
+#store{left:44px;top:1305px;font-size:168px;line-height:1;color:transparent;-webkit-text-stroke:5px var(--ink);letter-spacing:-.02em}
+#date1{left:60px;top:1510px;background:var(--yel);padding:14px 26px;font-size:64px;line-height:1;transform-origin:50% 50%}
+#where1{left:60px;top:1660px;font-size:34px;line-height:1.25}
+.star{position:absolute;width:120px;height:120px}
+/* scene 2 */
+#s2{background:var(--red)}
+.bar{position:absolute;left:0;width:1080px;background:var(--ink)}
+#how{left:60px;top:560px;color:var(--cream);font-size:200px;line-height:.86;letter-spacing:-.03em}
+#how em{font-style:normal;color:var(--yel)}
+#how2{left:66px;top:1300px;color:var(--cream);font-size:40px}
+/* scene 3 */
+#s3{background:var(--ink)}
+#look{left:56px;top:150px;color:var(--cream);font-size:120px;line-height:.9;letter-spacing:-.02em}
+#look em{font-style:normal;color:var(--yel)}
+#win{left:40px;top:430px;width:1000px;background:var(--paper);border:5px solid var(--paper)}
+#wbar{height:56px;background:var(--glass);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:var(--ink);font-size:26px;border-bottom:5px solid var(--ink)}
+#wbar .btns{display:flex;gap:8px}
+#wbar .btns div{width:34px;height:34px;background:var(--paper);border:3px solid var(--ink);font-size:22px;line-height:26px;text-align:center}
+#view{position:relative;width:990px;height:740px;overflow:hidden;background:var(--paper)}
+#bsvg{position:absolute;left:0;top:0;width:1600px;height:1200px;transform-origin:0 0}
+.tag{position:absolute;background:var(--yel);color:var(--ink);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:14px 22px;font-size:46px;line-height:1;white-space:nowrap}
+.tag.red{background:var(--red);color:var(--cream)}
+.tag.cream{background:var(--cream)}
+.tag small{display:block;font-family:'Space Mono';font-weight:700;font-size:26px;margin-top:8px;letter-spacing:.02em}
+#ring{position:absolute;border:7px dashed var(--yel);border-radius:8px}
+/* scene 4 */
+#s4{background:var(--paper)}
+#s4 .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(21,19,18,.22) 2.5px,transparent 3px);background-size:30px 30px}
+#steptitle{left:56px;top:140px;font-size:96px;line-height:.9;letter-spacing:-.02em}
+#steps{left:56px;top:350px;display:flex;gap:16px}
+#steps div{width:120px;height:64px;border:5px solid var(--ink);font-family:'Space Mono';font-weight:700;font-size:34px;text-align:center;line-height:54px;background:var(--cream)}
+#steps div.on{background:var(--ink);color:var(--yel)}
+#stepcap{left:500px;top:350px;width:540px;font-size:42px;line-height:1.05}
+#phone{left:200px;top:470px;width:680px;height:1300px;background:var(--ink);border-radius:64px;padding:26px;box-shadow:22px 22px 0 var(--red)}
+#screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#E8E3D9}
+#mapwrap{position:absolute;left:0;top:0;width:2000px;height:2000px;transform-origin:0 0}
+#search{position:absolute;left:24px;right:24px;top:52px;height:96px;background:#fff;border:4px solid var(--ink);border-radius:48px;box-shadow:6px 6px 0 var(--ink);display:flex;align-items:center;padding:0 30px;gap:18px;font-family:Inter,'Space Mono',sans-serif;font-size:38px;color:#77716a;z-index:3}
+#search .q{color:var(--ink);font-weight:700}
+#caret{width:4px;height:44px;background:var(--red)}
+#drop{position:absolute;left:24px;right:24px;top:160px;background:#fff;border:4px solid var(--ink);border-radius:26px;overflow:hidden;z-index:3;box-shadow:6px 6px 0 var(--ink)}
+.res{display:flex;gap:20px;padding:24px 26px;align-items:center;font-family:Inter,sans-serif}
+.res .ic{width:58px;height:58px;border-radius:50%;background:var(--red);flex:none;display:flex;align-items:center;justify-content:center}
+.res b{display:block;font-size:34px;color:var(--ink)}
+.res span{display:block;font-size:24px;color:#6d675f;margin-top:4px;line-height:1.25}
+.res.hl{background:#FFF4C2}
+#sheet{position:absolute;left:0;right:0;bottom:0;height:380px;background:#fff;border-top:5px solid var(--ink);border-radius:36px 36px 0 0;padding:30px 34px;font-family:Inter,sans-serif;z-index:3}
+#sheet .h{font-size:46px;font-weight:800;color:var(--ink);font-family:Inter,sans-serif}
+#sheet .a{font-size:27px;color:#6d675f;margin-top:10px;line-height:1.3}
+#sheet .btnrow{display:flex;gap:16px;margin-top:28px}
+#dirbtn{white-space:nowrap;background:var(--red);color:#fff;border:4px solid var(--ink);border-radius:40px;padding:18px 34px;font-size:32px;font-weight:800;box-shadow:5px 5px 0 var(--ink)}
+.gbtn{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:40px;padding:18px 30px;font-size:32px;font-weight:700}
+#pin{position:absolute;width:120px;height:150px;z-index:2}
+#youare{position:absolute;width:44px;height:44px;border-radius:50%;background:#2E6BE6;border:7px solid #fff;box-shadow:0 0 0 4px var(--ink);z-index:2}
+#route{position:absolute;left:0;top:0;width:2000px;height:2000px;z-index:1}
+.mlabel{position:absolute;font-family:'Space Mono';font-weight:700;font-size:26px;color:var(--ink);background:rgba(244,239,230,.92);border:3px solid var(--ink);padding:4px 10px;white-space:nowrap;z-index:2}
+#cursor{position:absolute;width:70px;height:96px;z-index:20}
+#ripple{position:absolute;width:120px;height:120px;border-radius:50%;border:7px solid var(--red);z-index:19}
+#osm{position:absolute;right:14px;bottom:8px;font-family:Inter,sans-serif;font-size:16px;color:#5b554e;z-index:2}
+/* scene 5 */
+#s5{background:var(--red)}
+#s5 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(244,239,230,.12) 2px,transparent 2px),linear-gradient(90deg,rgba(244,239,230,.12) 2px,transparent 2px);background-size:90px 90px}
+#o-logos{left:60px;top:150px;width:960px;height:250px;display:flex;align-items:center;justify-content:space-between}
+#o-see{left:56px;top:430px;color:var(--cream);font-size:186px;line-height:.84;letter-spacing:-.035em}
+#o-search{left:60px;top:880px;width:960px;background:var(--cream);border:5px solid var(--ink);box-shadow:16px 16px 0 var(--ink);padding:26px 34px}
+#o-search .l{font-family:'Space Mono';font-weight:700;font-size:30px}
+#o-search .v{font-size:120px;line-height:1;margin-top:6px;letter-spacing:-.02em}
+#o-addr{left:60px;top:1230px;width:960px;color:var(--cream);font-size:52px;line-height:1.08}
+#o-date{left:60px;top:1500px;background:var(--yel);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);padding:16px 28px;font-size:68px;line-height:1}
+#o-handles{left:60px;top:1680px;color:var(--cream);font-size:30px}
+</style></head>
+<body><div id="stage">
+
+<!-- ===== S1 intro ===== -->
+<div class="scene" id="s1"><div class="grid"></div>
+  <div class="abs" id="c-logo">%%CACTI_RED%%</div>
+  <div class="abs" id="x1">×</div>
+  <div class="abs" id="vs-logo">%%VS_GREEN%%</div>
+  <div class="abs" id="popup">POP-UP</div>
+  <div class="abs" id="store">STORE</div>
+  <div class="abs box" id="date1">11—13 DEC</div>
+  <div class="abs mono" id="where1">FRI → SUN ✦ COLOMBO 07<br>48 SIR MARCUS FERNANDO MAWATHA</div>
+  %%STARS1%%
+</div>
+
+<!-- ===== S2 how ===== -->
+<div class="scene" id="s2">
+  <div class="bar" id="b1" style="top:92px;height:180px"></div>
+  <div class="bar" id="b2" style="top:1640px;height:190px"></div>
+  <div class="abs" id="how">HOW<br>TO <em>FIND</em><br>US →</div>
+  <div class="abs mono" id="how2">( IT TAKES 10 SECONDS )</div>
+</div>
+
+<!-- ===== S3 building ===== -->
+<div class="scene" id="s3">
+  <div class="abs" id="look">LOOK FOR<br><em>THIS BUILDING</em></div>
+  <div class="abs box" id="win" style="box-shadow:16px 16px 0 var(--red)">
+    <div id="wbar"><span class="mono">VENUE_48.JPG</span><div class="btns"><div>_</div><div>□</div><div>×</div></div></div>
+    <div id="view"><div id="bsvg">%%BUILDING%%</div><div id="ring"></div></div>
+  </div>
+  <div class="tag" id="t-glass">THE GREEN GLASS ONE<small>CACTI + VANILLA BANNERS UP FRONT</small></div>
+  <div class="tag red" id="t-48">NO. 48</div>
+  <div class="tag cream" id="t-bean">← NEXT TO THE BROWN BEAN</div>
+</div>
+
+<!-- ===== S4 phone ===== -->
+<div class="scene" id="s4"><div class="grid"></div>
+  <div class="abs" id="steptitle">FIND IT ON<br>GOOGLE MAPS</div>
+  <div class="abs" id="steps"><div id="st1">01</div><div id="st2">02</div><div id="st3">03</div></div>
+  <div class="abs" id="phone"><div id="screen">
+    <div id="mapwrap">%%MAP%%
+      <svg id="route" viewBox="0 0 2000 2000"><path id="routep" d="%%ROUTE%%" fill="none" stroke="#2E6BE6" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div id="youare"></div>
+      <div class="mlabel" id="ml-museum">NATIONAL MUSEUM</div>
+      <div class="mlabel" id="ml-smf">SIR MARCUS FERNANDO MW.</div>
+      <div id="pin">%%PIN%%</div>
+    </div>
+    <div id="search"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="16" cy="16" r="11" fill="none" stroke="#151312" stroke-width="5"/><path d="M24 24l11 11" stroke="#151312" stroke-width="6" stroke-linecap="round"/></svg><span id="qtext">Search here</span><div id="caret"></div></div>
+    <div id="drop">
+      <div class="res hl"><div class="ic"><svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 33C13 33 1 19 1 12a12 12 0 0124 0c0 7-12 21-12 21z" fill="#F4EFE6"/><circle cx="13" cy="12" r="4.5" fill="#B3202E"/></svg></div><div><b>ELEVARE Magazine</b><span>48 Sir Marcus Fernando Mawatha, Colombo 07</span></div></div>
+    </div>
+    <div id="sheet"><div class="h">ELEVARE Magazine</div><div class="a">48 Sir Marcus Fernando Mawatha, Colombo 07</div>
+      <div class="btnrow"><div id="dirbtn">➤ Directions</div><div class="gbtn">Start</div><div class="gbtn">Save</div></div></div>
+    <div id="osm">© OpenStreetMap contributors</div>
+  </div></div>
+  <div class="abs" id="stepcap"></div>
+  <div id="ripple"></div>
+  <svg id="cursor" viewBox="0 0 28 38"><path d="M2 2 L2 30 L9 23 L14 35 L19 33 L14 21 L24 21 Z" fill="#F4EFE6" stroke="#151312" stroke-width="2.6" stroke-linejoin="miter"/></svg>
+</div>
+
+<!-- ===== S5 outro ===== -->
+<div class="scene" id="s5"><div class="grid"></div>
+  <div class="abs" id="o-logos"><div style="width:560px">%%CACTI_CREAM%%</div><div style="font-family:'Space Mono';color:#F4EFE6;font-size:90px">×</div><div style="width:220px">%%VS_CREAM%%</div></div>
+  <div class="abs" id="o-see">SEE YOU<br>THERE.</div>
+  <div class="abs" id="o-search"><div class="l">GOOGLE MAPS → SEARCH</div><div class="v">“ELEVARE”</div></div>
+  <div class="abs" id="o-addr">48 SIR MARCUS FERNANDO MAWATHA, COLOMBO 07</div>
+  <div class="abs" id="o-date">11—13 DEC · FRI—SUN</div>
+  <div class="abs mono" id="o-handles">@CACTI.STREETWEAR ✦ @THE_VANILLASHOP</div>
+  %%STARS5%%
+</div>
+
+<!-- chrome -->
+<div id="chrome">
+  <div class="abs" id="topbar"><span class="mono">CACTI <b>×</b> THE VANILLA SHOP</span><span class="mono" id="rec"><span id="recdot"></span><span id="tc">REC 00:00</span></span></div>
+  <div class="abs" id="ticker"><div id="tickin">%%TICKER%%</div></div>
+</div>
+<div id="grain"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const T=(t,a,b)=>cl((t-a)/(b-a));
+const oc=x=>1-Math.pow(1-x,3), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const ob=x=>{const c1=1.9,c3=c1+1;return x<=0?0:1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const DUR=20;
+const SC=[['s1',0,3.4],['s2',3.4,4.8],['s3',4.8,9.4],['s4',9.4,16.6],['s5',16.6,20.1]];
+const MAP=%%MAPJSON%%;
+const Q='ELEVARE';
+function show(id,t,a,b){const e=$(id);e.style.visibility=(t>=a&&t<b)?'visible':'hidden'}
+function set(id,o){const e=typeof id==='string'?$(id):id;for(const k in o)e.style[k]=o[k]}
+function pop(id,t,a,d=.35,from=.4,rot=0){const x=T(t,a,a+d);set(id,{opacity:x>0?1:0,transform:`scale(${lerp(from,1,ob(x))}) rotate(${rot}deg)`})}
+function slide(id,t,a,d,dx,dy){const x=oc(T(t,a,a+d));set(id,{opacity:x>0?1:0,transform:`translate(${(1-x)*dx}px,${(1-x)*dy}px)`})}
+function render(t){
+  for(const [id,a,b] of SC) show(id,t,a,b);
+  // chrome
+  const s=Math.floor(t), fr=Math.floor((t-s)*30);
+  $('tc').textContent=`REC 00:${String(s).padStart(2,'0')}:${String(fr).padStart(2,'0')}`;
+  $('recdot').style.opacity=(Math.floor(t*2)%2)?.25:1;
+  $('tickin').style.transform=`translateX(${-(t*150)%TICKW}px)`;
+  const g=Math.floor(t*12);$('grain').style.transform=`translate(${(g*137)%512}px,${(g*251)%512}px)`;
+  // S1
+  if(t<3.4){
+    pop('c-logo',t,.15,.45,1.6,-3);
+    pop('x1',t,.55,.3,0,0);
+    pop('vs-logo',t,.7,.4,.2,0);
+    slide('popup',t,1.0,.45,-1100,0);
+    slide('store',t,1.25,.4,0,200);
+    pop('date1',t,1.55,.4,2.2,-4);
+    slide('where1',t,1.8,.4,0,60);
+    document.querySelectorAll('#s1 .star').forEach((e,i)=>{const x=T(t,1.9+i*.12,2.2+i*.12);e.style.opacity=x>0?1:0;e.style.transform=`scale(${ob(x)*(1+.12*Math.sin(t*6+i))}) rotate(${t*40+i*20}deg)`});
+    // exit: hard cut handled by S2 bars
+  }
+  // S2
+  if(t>=3.4&&t<4.8){
+    const a=oc(T(t,3.4,3.7));
+    set('b1',{transform:`translateX(${(1-a)*-1080}px)`});set('b2',{transform:`translateX(${(1-a)*1080}px)`});
+    slide('how',t,3.5,.35,0,140);slide('how2',t,3.75,.3,0,40);
+  }
+  // S3
+  if(t>=4.8&&t<9.4){
+    slide('look',t,4.85,.4,-600,0);
+    pop('win',t,4.95,.45,.6,0);
+    // ken burns: from full to facade
+    const z=io(T(t,5.3,9.3));
+    const sc=lerp(990/1600,1.05,z), cx=lerp(800,860,z), cy=lerp(600,720,z);
+    const tx=495-cx*sc, ty=370-cy*sc;
+    set('bsvg',{transform:`translate(${tx}px,${ty}px) scale(${sc})`});
+    const P=(x,y)=>[tx+x*sc,ty+y*sc];
+    // ring around facade (approx bbox)
+    const [rx,ry]=P(520,450),[rx2,ry2]=P(1210,945);
+    const rv=T(t,5.6,5.9);set('ring',{left:rx+'px',top:ry+'px',width:(rx2-rx)+'px',height:(ry2-ry)+'px',opacity:rv>0&&(Math.floor(t*4)%2||t>6.4)?1:0});
+    // tags positioned relative to stage (view origin = win left+5, top+5+56+5)
+    const ox=45,oy=430+66;
+    slide('t-glass',t,5.75,.35,0,-60);set('t-glass',{left:'60px',top:'1300px'});
+    const [nx,ny]=P(705,1000);
+    pop('t-48',t,6.7,.35,.3,-3);set('t-48',{left:(ox+nx+40)+'px',top:(oy+ny-10)+'px'});
+    slide('t-bean',t,7.6,.35,-300,0);set('t-bean',{left:'60px',top:'1530px'});
+  }
+  // S4
+  if(t>=9.4&&t<16.6){
+    slide('steptitle',t,9.45,.4,-500,0);
+    slide('phone',t,9.5,.55,0,1200);
+    const step=t<10.6?1:t<13.6?2:3;
+    ['st1','st2','st3'].forEach((id,i)=>$(id).className=(i+1===step)?'on':'');
+    $('stepcap').innerHTML=step===1?'OPEN<br>GOOGLE MAPS':step===2?'SEARCH<br>“ELEVARE”':'TAP<br>DIRECTIONS';
+    // map transform
+    const W=628,H=1248; // screen size
+    const zin=io(T(t,13.0,14.6));
+    const msc=lerp(.62,.95,zin);
+    const fx=lerp(MAP.pin[0]-120,MAP.focus[0],zin), fy=lerp(MAP.pin[1]+200,MAP.focus[1],zin);
+    const mx=W/2-fx*msc, my=lerp(H/2,430,zin)-fy*msc;
+    set('mapwrap',{transform:`translate(${mx}px,${my}px) scale(${msc})`});
+    // typing
+    const typed=Math.floor(cl((t-11.0)/0.16,0,Q.length));
+    if(t<10.9){$('qtext').textContent='Search here';$('qtext').className=''}
+    else{$('qtext').textContent=typed?Q.slice(0,typed):'';$('qtext').className='q'}
+    $('caret').style.opacity=(t>10.9&&t<12.9&&Math.floor(t*3)%2===0)?1:0;
+    const dv=T(t,12.25,12.45);set('drop',{opacity:(t<13.0)?dv:0,transform:`translateY(${(1-dv)*-20}px)`});
+    // pin & sheet
+    const pv=T(t,13.3,13.75);
+    set('pin',{left:(MAP.pin[0]-60)+'px',top:(MAP.pin[1]-146)+'px',opacity:pv>0?1:0,transform:`translateY(${(1-ob(pv))*-300}px) scale(${1/msc*1.1})`,transformOrigin:'60px 146px'});
+    const sv=oc(T(t,13.9,14.3));set('sheet',{transform:`translateY(${(1-sv)*400}px)`});
+    // labels
+    set('ml-museum',{left:(MAP.museum[0]-150)+'px',top:(MAP.museum[1]-24)+'px',transform:`scale(${1/msc})`,opacity:T(t,13.6,13.9)});
+    set('ml-smf',{left:(MAP.smf[0]-170)+'px',top:(MAP.smf[1]-20)+'px',transform:`scale(${1/msc}) rotate(${MAP.smf[2]}deg)`,opacity:T(t,13.7,14)});
+    // route + you-are-here
+    const rv=T(t,15.0,16.2);const rp=$('routep');rp.style.strokeDasharray=ROUTEL;rp.style.strokeDashoffset=ROUTEL*(1-io(rv));
+    set('route',{opacity:t>14.95?1:0});
+    set('youare',{left:(MAP.start[0]-22)+'px',top:(MAP.start[1]-22)+'px',opacity:t>14.95?1:0,transform:`scale(${1/msc})`});
+    // cursor path (stage coords). phone screen origin = 200+26, 470+26
+    const sx=226, sy=496;
+    let cx,cy,click=-1;
+    const K=[[9.9,860,1500],[10.5,sx+300,sy+100],[10.75,sx+300,sy+100],[12.6,sx+330,sy+250],[12.85,sx+330,sy+250],[14.6,sx+150,sy+1100],[15.0,sx+150,sy+1100],[16.6,sx+150,sy+1100]];
+    if(t<K[0][0]){cx=K[0][1];cy=K[0][2]}else{for(let i=0;i<K.length-1;i++){if(t>=K[i][0]&&t<=K[i+1][0]){const x=io(T(t,K[i][0],K[i+1][0]));cx=lerp(K[i][1],K[i+1][1],x);cy=lerp(K[i][2],K[i+1][2],x)}}if(t>K[K.length-1][0]){cx=K[K.length-1][1];cy=K[K.length-1][2]}}
+    for(const c of [10.6,12.75,14.85]) if(t>=c&&t<c+.45) click=(t-c)/.45;
+    set('cursor',{left:(cx-4)+'px',top:(cy-4)+'px',opacity:T(t,9.9,10.1),transform:`scale(${click>=0&&click<.3?.85:1})`});
+    set('ripple',{left:(cx-60)+'px',top:(cy-60)+'px',opacity:click>=0?1-click:0,transform:`scale(${click>=0?.3+click*1.1:0})`});
+    // directions button pulse
+    $('dirbtn').style.transform=`scale(${t>14.85&&t<15.2?.92:1})`;
+    set('stepcap',{opacity:1});
+  }
+  // S5
+  if(t>=16.6){
+    pop('o-logos',t,16.65,.4,.5,0);
+    slide('o-see',t,16.8,.4,-900,0);
+    pop('o-search',t,17.15,.4,.4,-2);
+    slide('o-addr',t,17.45,.35,0,80);
+    pop('o-date',t,17.7,.35,1.8,-3);
+    slide('o-handles',t,17.95,.3,0,40);
+    document.querySelectorAll('#s5 .star').forEach((e,i)=>{const x=T(t,17.9+i*.1,18.2+i*.1);e.style.opacity=x>0?1:0;e.style.transform=`scale(${ob(x)*(1+.12*Math.sin(t*6+i))}) rotate(${t*40+i*30}deg)`});
+  }
+}
+let TICKW=1000,ROUTEL=1;
+function init(){TICKW=$('tickin').scrollWidth/2;ROUTEL=$('routep').getTotalLength();
+  // label anchors
+}
+window.render=render;window.DUR=DUR;
+document.fonts.ready.then(()=>{init();render(+(new URLSearchParams(location.search).get('t')||0));window.READY=true;
+  if(!location.search.includes('t=')&&!navigator.webdriver){const t0=performance.now();const loop=()=>{render(((performance.now()-t0)/1000)%DUR);requestAnimationFrame(loop)};loop()}});
+</script>
+</body></html>
